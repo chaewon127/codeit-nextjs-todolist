@@ -2,9 +2,13 @@ import React from "react";
 import Header from "../../component/Header";
 import Footer from "../../component/Footer";
 
+export const revalidate = 60;
+
 //revalidate: 60 1분마다 데이터 가져오는 함수 getTodo();
 const getTodo = async () => {
-  const res = await fetch("http://localhost:4000/todos", {});
+  const res = await fetch("http://localhost:4000/todos", {
+    next: { revalidate: 60 },
+  });
   return res.json();
 };
 
@@ -12,6 +16,8 @@ const statusPage = async () => {
   const todos = await getTodo();
 
   //각 목록 개수 계산
+  // const completedCount =
+  // const havetoCount =
 
   return (
     <div>
