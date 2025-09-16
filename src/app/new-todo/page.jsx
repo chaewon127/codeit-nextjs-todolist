@@ -1,0 +1,48 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import React, { useState } from "react";
+
+const NewTodoPage = () => {
+  const router = useRouter();
+  const [title, setTitle] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      await fetch(`http://localhost:4000/todos`, {
+        method: "POST",
+        body: JSON.stringify({
+          title,
+          isCompleted: false,
+          createdAt: new Date().toISOString(),
+        }),
+      });
+      
+      console.log("새로운 TODOLIST 생성");
+
+      router.push("/todolist");
+    } catch (error) {
+      console.error("todolist 생성 error", error);
+    }
+  }
+
+  const handleChange = (e) => {
+    setTitle(e.target.value)
+  }
+
+  return (
+    <div>
+      <h1>새로운 TODO 추가하기</h1>
+      <form onSubmit={handleSubmit}>
+        <input className="border" value={title} onChange={handleChange}/>
+        <button type="submit" className="border">
+          추가하기
+        </button>
+      </form>
+    </div>
+  );
+};
+
+export default NewTodoPage;
