@@ -1,11 +1,13 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import Header from "../../component/Header";
 import Footer from "../../component/Footer";
 
 const TodoListPage = () => {
   const [todos, setTodos] = useState([]);
+  const router = useRouter();
 
   useEffect(() => {
     const fetchData = async () => {
@@ -60,6 +62,10 @@ const TodoListPage = () => {
     }
   };
 
+  const handleMovePage = (todoId) => {
+    router.push(`/todolist/${todoId}`);
+  };
+
   return (
     <div>
       <Header />
@@ -68,7 +74,12 @@ const TodoListPage = () => {
       {todos.map((todo) => {
         return (
           <div key={todo.id}>
-            {todo.title}
+            <span
+              className="cursor-pointer"
+              onClick={() => handleMovePage(todo.id)}
+            >
+              {todo.title}
+            </span>
             <button
               className="border p-2 rounded-md"
               onClick={() => handleToggleIsCompleted(todo)}
