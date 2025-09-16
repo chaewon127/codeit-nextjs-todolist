@@ -8,6 +8,7 @@ const Header = () => {
       <nav>
         <Link href="/todolist">TODOLIST</Link>
         <Link href="/new-todo">NEW TODO</Link>
+        <Link href="/status">Status</Link>
       </nav>
     </div>
   );
