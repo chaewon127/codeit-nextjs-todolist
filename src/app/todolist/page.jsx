@@ -1,13 +1,15 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Header from "../../component/Header";
+import Footer from "../../component/Footer";
 
 const TodoListPage = () => {
   const [todos, setTodos] = useState([]);
 
   useEffect(() => {
     const fetchData = async () => {
-      const res = await fetch('http://localhost:4000/todos')
+      const res = await fetch("http://localhost:4000/todos");
       const data = await res.json();
 
       setTodos(data);
@@ -18,7 +20,7 @@ const TodoListPage = () => {
 
   const handleToggleIsCompleted = async (todo) => {
     try {
-      await fetch (`http://localhost:4000/todos/${todo.id}`, {
+      await fetch(`http://localhost:4000/todos/${todo.id}`, {
         method: "PATCH",
         body: JSON.stringify({
           isCompleted: !todo.isCompleted,
@@ -31,7 +33,7 @@ const TodoListPage = () => {
             return {
               ...t,
               isCompleted: !t.isCompleted,
-            }
+            };
           } else {
             return t;
           }
@@ -40,7 +42,7 @@ const TodoListPage = () => {
     } catch (error) {
       console.error("PATCH ERROR", error);
     }
-  }
+  };
 
   const handleDelete = async (todoId) => {
     try {
@@ -56,24 +58,34 @@ const TodoListPage = () => {
     } catch (error) {
       console.error("삭제 ERROR", error);
     }
-  }
+  };
 
   return (
     <div>
+      <Header />
+
       <h1>ToDo List</h1>
       {todos.map((todo) => {
         return (
           <div key={todo.id}>
             {todo.title}
-            <button className="border p-2 rounded-md" onClick={() => handleToggleIsCompleted(todo)}>
+            <button
+              className="border p-2 rounded-md"
+              onClick={() => handleToggleIsCompleted(todo)}
+            >
               {todo.isCompleted === true ? "취소" : "완료"}
             </button>
-            <button className="border p-2 rounded-md" onClick={() => handleDelete(todo.id)}>
+            <button
+              className="border p-2 rounded-md"
+              onClick={() => handleDelete(todo.id)}
+            >
               삭제
             </button>
           </div>
         );
       })}
+
+      <Footer />
     </div>
   );
 };

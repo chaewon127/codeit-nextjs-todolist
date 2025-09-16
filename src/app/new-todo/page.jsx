@@ -2,6 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
+import Header from "../../component/Header";
+import Footer from "../../component/Footer";
 
 const NewTodoPage = () => {
   const router = useRouter();
@@ -19,28 +21,32 @@ const NewTodoPage = () => {
           createdAt: new Date().toISOString(),
         }),
       });
-      
+
       console.log("새로운 TODOLIST 생성");
 
       router.push("/todolist");
     } catch (error) {
       console.error("todolist 생성 error", error);
     }
-  }
+  };
 
   const handleChange = (e) => {
-    setTitle(e.target.value)
-  }
+    setTitle(e.target.value);
+  };
 
   return (
     <div>
+      <Header />
+
       <h1>새로운 TODO 추가하기</h1>
       <form onSubmit={handleSubmit}>
-        <input className="border" value={title} onChange={handleChange}/>
+        <input className="border" value={title} onChange={handleChange} />
         <button type="submit" className="border">
           추가하기
         </button>
       </form>
+
+      <Footer />
     </div>
   );
 };
