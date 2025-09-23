@@ -66,11 +66,46 @@ const TodoListPage = () => {
     router.push(`/todolist/${todoId}`);
   };
 
+  //검색
+
+  //정렬
+  const sortedTodos = [].sort((a, b) => {
+    if (sortOption === "completed") {
+      return a.isCompleted - b.isCompleted;
+    }
+    if (sortOption === "title") {
+      return b.title.localeCompare(a.title);
+    }
+    if (sortOption === "date") {
+      return a.createdAt - b.createdAt;
+    }
+  });
+
   return (
     <div>
       <Header />
 
       <h1>ToDo List</h1>
+
+      {/* <input
+        className="border p-2 m-2"
+        type="text"
+        value={search}
+        placeholder="검색어 입력"
+        onChange={() => setSearch(target.value)}
+      />
+
+      <select
+        className="border p-2 m-2"
+        value={sortOption}
+        onChange={() => setSortOption(targer.value)}
+      >
+        <option value="completed">할일순</option>
+        <option value="title">가나다순</option>
+        <option value="date">등록일순</option>
+      </select> */}
+
+      {/* {sortedTodos.map} */}
       {todos.map((todo) => {
         return (
           <div key={todo.id}>
